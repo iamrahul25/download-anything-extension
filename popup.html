@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Download Anything</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; width: 340px; background: #1f1f1f; color: #f1f1f1; font: 13px "Segoe UI", Roboto, Arial, sans-serif; }
+  header { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid #333; }
+  header img { width: 28px; height: 28px; }
+  header h1 { font-size: 15px; margin: 0; }
+  header .sub { color: #aaa; font-size: 11px; }
+  main { padding: 12px 16px 16px; }
+  .helper { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 8px; background: #2a2a2a; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #888; flex: none; }
+  .helper.ok .dot { background: #3ecf8e; }
+  .helper.bad .dot { background: #ff5a4a; }
+  .setup { margin-top: 8px; padding: 10px; border-radius: 8px; background: rgba(255,190,60,.1); color: #ffd98a; display: none; }
+  .setup p { margin: 4px 0; color: #ddd; }
+  code { display: block; background: #0f0f0f; color: #fff; padding: 6px 8px; border-radius: 6px; font: 11px Consolas, monospace; user-select: all; margin: 6px 0; }
+  h2 { font-size: 11px; color: #aaa; text-transform: uppercase; letter-spacing: .06em; margin: 16px 0 8px; display: flex; justify-content: space-between; align-items: center; }
+  h2 button { text-transform: none; letter-spacing: 0; }
+  .how { color: #bbb; line-height: 1.5; margin: 0; padding-left: 18px; }
+  .job { padding: 8px 10px; background: #2a2a2a; border-radius: 8px; margin-bottom: 6px; }
+  .job .t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
+  .job .m { color: #aaa; font-size: 12px; margin-top: 2px; display: flex; gap: 8px; align-items: center; }
+  .job.error .m { color: #ffb4a9; }
+  .job.done .m { color: #6ee7a0; }
+  .bar { height: 4px; background: #444; border-radius: 2px; overflow: hidden; margin-top: 6px; }
+  .bar div { height: 100%; background: #ff0033; }
+  button { font: inherit; color: inherit; background: #333; border: 1px solid #444; border-radius: 6px; padding: 3px 8px; cursor: pointer; font-size: 12px; }
+  button:hover { background: #3c3c3c; }
+  .link { background: none; border: 0; color: #3ea6ff; padding: 0; }
+  .empty { color: #777; }
+  footer { display: flex; gap: 8px; padding: 0 16px 14px; }
+  .paste input { width: 100%; background: #0f0f0f; color: #fff; border: 1px solid #3a3a3a; border-radius: 8px; padding: 8px 10px; font: inherit; outline: none; }
+  .paste input:focus { border-color: #3ea6ff; }
+  .paste .row { display: flex; gap: 6px; margin-top: 8px; }
+  .paste select { flex: 1; background: #0f0f0f; color: #fff; border: 1px solid #3a3a3a; border-radius: 8px; padding: 6px 8px; font: inherit; }
+  .paste .go { background: #ff0033; border-color: #ff0033; color: #fff; font-weight: 600; padding: 6px 14px; }
+  .paste .go:hover { background: #e6002e; }
+  .paste .go:disabled { opacity: .5; cursor: default; }
+  .paste .msg { margin-top: 6px; font-size: 12px; color: #ffb4a9; min-height: 0; }
+  .paste .msg:empty { display: none; }
+</style>
+</head>
+<body>
+  <header>
+    <img src="icons/icon48.png" alt="">
+    <div>
+      <h1>Download Anything</h1>
+      <div class="sub">YouTube · Instagram reels · Twitter/X videos</div>
+    </div>
+  </header>
+  <main>
+    <div class="helper" id="helper"><span class="dot"></span><span id="helperText">Checking download helper…</span></div>
+    <div class="setup" id="setup">
+      <b>One-time setup needed</b>
+      <p>Open the extension's folder in a terminal and run:</p>
+      <code>powershell -ExecutionPolicy Bypass -File host\install.ps1</code>
+      <p>Then click <button class="link" id="recheck">check again</button>.</p>
+    </div>
+
+    <h2>Paste a link</h2>
+    <form class="paste" id="paste">
+      <input id="link" type="url" placeholder="YouTube, Instagram or Twitter/X link" autocomplete="off" spellcheck="false">
+      <div class="row">
+        <select id="pasteMode">
+          <option value="video">Video (MP4)</option>
+          <option value="mp3">Audio (MP3)</option>
+          <option value="video+mp3">Video + MP3</option>
+        </select>
+        <button class="go" id="go" type="submit">Download</button>
+      </div>
+      <div class="msg" id="pasteMsg"></div>
+    </form>
+
+    <h2>Or on the page</h2>
+    <ol class="how">
+      <li><b>YouTube:</b> open a video and click the red <b>Download</b> button to get it whole or just a part.</li>
+      <li><b>Instagram:</b> open a reel and click <b>Download reel</b> at the bottom right.</li>
+      <li><b>Twitter/X:</b> scroll to a video and click <b>Download video</b> at the bottom right.</li>
+    </ol>
+
+    <h2><span>Downloads</span> <button id="clear">Clear finished</button></h2>
+    <div id="jobs"><div class="empty">Nothing downloaded yet.</div></div>
+  </main>
+  <footer>
+    <button id="openFolder">YouTube folder</button>
+    <button id="openIgFolder">Instagram folder</button>
+    <button id="openXFolder">Twitter folder</button>
+  </footer>
+  <script src="popup.js"></script>
+</body>
+</html>

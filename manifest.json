@@ -1,0 +1,64 @@
+{
+  "manifest_version": 3,
+  "name": "Download Anything",
+  "version": "1.2.0",
+  "description": "Download YouTube songs and videos (whole or a part), Instagram reels and Twitter/X videos. Paste a link, or use the Download button on the page.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAjSleDeQN1N5NVXpibL8MRmHn71h39hw95dbl5zJhj/Z1zNfAYcLpaxdTMJHE12ozJEBAS/8DqF8v+jByuEVixd0KXxjjkZcolvpOuvpN6T39ru753efUYcFpvYEIFPmx7ODNnsshgsZ//HdwzcQO0wq5HSngtM2t31LujXWPcBMt5d2icRhmXDDGdgN8VLo3XgZQ+vHgYS+egRJFBKQMyCr3BWnmo4eHSi8QdcDQrC/3b35MDYSDFUusZ0oPYiu04EpZkui+8+VHIz9sOnSpVnB//d0DSIpTqgHnoCuXWD+d6+svdBGD5jeRv8XRPOr7rHnp4cGhEe5TenGs1+2XOQIDAQAB",
+  "permissions": [
+    "nativeMessaging",
+    "storage",
+    "cookies",
+    "clipboardRead"
+  ],
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "https://music.youtube.com/*",
+    "https://m.youtube.com/*",
+    "https://*.instagram.com/*",
+    "https://*.x.com/*",
+    "https://*.twitter.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*",
+        "https://music.youtube.com/*",
+        "https://m.youtube.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://www.instagram.com/*",
+        "https://*.x.com/*",
+        "https://*.twitter.com/*"
+      ],
+      "js": [
+        "page-button.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Download Anything",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "minimum_chrome_version": "110"
+}
